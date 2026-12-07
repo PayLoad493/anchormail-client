@@ -1,0 +1,33 @@
+AnchorMail Source Inspection Licence
+
+Copyright (c) 2026 AnchorMail. All rights reserved.
+
+This source code is published so that people can check it for malware and
+security problems. It is NOT open source and you are NOT allowed to use it.
+
+You may only:
+  1. read and download it;
+  2. build and run it privately, on your own devices, for the sole purpose of
+     checking it for malware or security problems, or of checking that it
+     matches the official Anchor Mail apps;
+  3. quote short parts of it when reporting what you found to AnchorMail
+     (legal@anchormail.top), or when publishing findings after AnchorMail
+     has had a reasonable chance to fix them.
+
+You may not, without written permission from AnchorMail:
+  - use it, or any part of it, in any app, product, service or project;
+  - copy, republish, share or distribute it or builds made from it;
+  - modify it or make works based on it, other than temporary private changes
+    needed for the checking described above;
+  - sell it or use it commercially;
+  - use the Anchor Mail name or logo.
+
+Any other use ends your permission under this licence. No other rights are
+granted, by implication or otherwise. This licence does not change your right
+to use the official Anchor Mail apps and service.
+
+Third-party components keep their own licences; see THIRD_PARTY_NOTICES.md.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. TO THE EXTENT ALLOWED BY LAW, ANCHORMAIL IS NOT LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM THIS SOFTWARE OR ITS USE.

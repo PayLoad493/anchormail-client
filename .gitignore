@@ -1,0 +1,20 @@
+node_modules/
+dist/
+release/
+build/
+.gradle/
+android/app/build/
+android/capacitor-cordova-android-plugins/
+android/local.properties
+android/app/src/main/assets/
+android/app/google-services.json
+
+# Never commit keys or secrets
+.env
+.env.*
+*.pem
+*.key
+*.jks
+*.keystore
+keystore.properties
+google-services.json

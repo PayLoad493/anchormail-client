@@ -1,0 +1,317 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+/* Design tokens. The names are historical ("vault"); the values are a calm,
+   neutral graphite scale with ONE accent (brass, the brand colour) kept for
+   primary actions, unread markers and focus - never for decoration. */
+@theme {
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-vault-ink-950: #0c0d10;
+  --color-vault-ink-900: #111216;
+  --color-vault-ink-800: #181a1f;
+  --color-vault-ink-700: #202228;
+  --color-vault-line-800: #1d1f25;
+  --color-vault-line-700: #292b33;
+  --color-vault-text-100: #ececf0;
+  --color-vault-text-300: #b4b6bf;
+  --color-vault-text-400: #8b8d98;
+  --color-vault-text-500: #666875;
+  --color-vault-brass-300: #e6cb9b;
+  --color-vault-brass-400: #cf9f52;
+  --color-vault-brass-500: #c0903f;
+  --color-vault-brass-600: #96692a;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    @apply bg-vault-ink-950 text-vault-text-100 antialiased selection:bg-vault-brass-500/30 selection:text-vault-brass-300;
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss03';
+    letter-spacing: -0.003em;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  /* Desktop only: transparent so the small margin around .app (below) shows
+     the OS desktop through the window's rounded corners instead of a hard
+     dark square. Mobile's WebView fills the screen edge-to-edge and must
+     stay opaque, or this margin exposes the native white background. */
+  html.is-desktop,
+  html.is-desktop body,
+  html.is-desktop #root {
+    background: transparent;
+  }
+
+  button,
+  input,
+  textarea {
+    max-width: 100%;
+  }
+
+  button {
+    line-height: 1.2;
+  }
+}
+
+.app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 0;
+  background-color: var(--color-vault-ink-950);
+}
+
+/* Desktop only: float .app in a small transparent margin with rounded
+   corners and a drop shadow, like a normal OS window. */
+html.is-desktop .app {
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  margin: 8px;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* A maximized window should sit flush with the screen edges like any other
+   maximized app, so drop the rounding/margin/shadow in that state. */
+html.is-maximized .app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.page-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.email-viewer-toolbar {
+  padding-top: max(0.625rem, env(safe-area-inset-top));
+  padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+}
+
+.email-viewer-content {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.email-viewer-content > div,
+.email-viewer-content article {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 359px) {
+  .email-viewer-content {
+    padding: 0.5rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .email-viewer-toolbar > div {
+    gap: 0.375rem;
+  }
+
+  .email-viewer-toolbar button {
+    min-height: 2.25rem;
+  }
+}
+
+.desktop-titlebar {
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+
+.desktop-window-controls,
+.desktop-window-controls * {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+/* Quiet scrollbars: invisible track, soft thumb that firms up on hover. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.09);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+  background-clip: content-box;
+}
+
+/* Keyboard focus is always visible, mouse clicks never draw a ring. */
+button:focus-visible,
+a:focus-visible,
+[role='tab']:focus-visible,
+[role='switch']:focus-visible {
+  outline: 2px solid rgba(207, 159, 82, 0.6);
+  outline-offset: 2px;
+}
+/* Text fields show focus through their own surface, never a box outline. */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* The open list of a native <select> is drawn by the browser, which would
+   otherwise paint pale text on white. Keep it on the app's dark surface. */
+select {
+  color-scheme: dark;
+}
+select option {
+  background-color: var(--color-vault-ink-800);
+  color: var(--color-vault-text-100);
+}
+
+/* Motion: short and soft, and switched off for people who ask for less. */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scale-in { from { opacity: 0; transform: scale(0.97) translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: none; } }
+
+.animate-fadeIn { animation: fade-in 160ms ease-out both; }
+.animate-scaleIn { animation: scale-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-rise { animation: rise-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-sheetIn { animation: sheet-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fadeIn, .animate-scaleIn, .animate-rise, .animate-sheetIn { animation: none; }
+}
+
+/* Keep messages from shifting horizontally as their scrollbar appears. */
+.email-viewer-scroll {
+  overflow-y: auto;
+  overflow-y: overlay;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+
+.email-viewer-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.email-viewer-content {
+  animation: email-viewer-reveal 180ms ease-out both;
+}
+
+.email-html-frame {
+  height: 1.55rem;
+  opacity: 0;
+  transition: height 180ms ease-out, opacity 140ms ease-out;
+}
+
+/* Startup loading bar: an indeterminate sweeping highlight, since we don't
+   know how long the local scan / first inbox sync will actually take. */
+.loading-bar-track {
+  position: relative;
+  overflow: hidden;
+}
+
+.loading-bar-sweep {
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--color-vault-brass-400), transparent);
+  animation: loading-bar-sweep 1.3s ease-in-out infinite;
+}
+
+@keyframes loading-bar-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-bar-sweep {
+    animation: none;
+    width: 100%;
+    transform: none;
+  }
+}
+
+.email-html-frame[data-loaded='true'] {
+  opacity: 1;
+}
+
+@keyframes email-viewer-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .email-viewer-content {
+    animation: none;
+  }
+
+  .email-html-frame {
+    transition: none;
+  }
+}
+body {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.email-copyable,
+.email-copyable *,
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Android WebView can add a bright focus box on top of the intended input style. */
+@media (pointer: coarse) {
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Keep mail density stable on 1080p, 1440p, 4K, and ultrawide displays. */
+.email-copyable {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.email-message-body p:last-child,
+.email-message-body div:last-child {
+  margin-bottom: 0;
+}
+
+.email-copyable iframe,
+.email-copyable img,
+.email-copyable table,
+.email-copyable pre,
+.email-copyable code {
+  max-width: 100%;
+}

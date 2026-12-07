@@ -1,0 +1,133 @@
+{
+  "name": "anchor-mail",
+  "private": true,
+  "version": "1.2.185",
+  "description": "AnchorMail Encrypted Messaging Client",
+  "homepage": "https://anchormail.top",
+  "author": {
+    "name": "AnchorMail",
+    "email": "support@anchormail.top"
+  },
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "test": "node --test tests/e2ee.test.mjs tests/deviceSync.test.mjs tests/mergeMessages.test.mjs tests/pinSync.test.mjs tests/supportChat.test.mjs",
+    "add:bits": "node scripts/add-react-bits.mjs",
+    "preview": "vite preview",
+    "electron:start": "electron .",
+    "dist": "vite build && node -e \"import('@electron/packager').then(({packager})=>packager({dir:'.',name:'AnchorMail',platform:'win32',arch:'x64',out:'release',overwrite:true,asar:true,icon:'icon.ico',win32metadata:{ProductName:'AnchorMail',FileDescription:'AnchorMail'},ignore:p=>p&&!['/dist','/main.js','/e2ee.mjs','/preload.cjs','/package.json','/icon.ico'].some(x=>p.replace(/\\\\/g,'/').startsWith(x))}))\" && powershell -Command \"Compress-Archive -Path 'release\\AnchorMail-win32-x64\\*' -DestinationPath 'release\\AnchorMail-win64.zip' -Force\" && .\\node_modules\\7zip-bin\\win\\x64\\7za.exe a -t7z -m0=lzma2 -mx=9 release\\AnchorMail-win64.7z .\\release\\AnchorMail-win32-x64\\*",
+    "dist:portable": "vite build && electron-builder --win portable",
+    "dist:bootstrapper": "vite build && electron-builder --win nsis-web --publish never",
+    "dist:update": "vite build && electron-builder --win nsis --publish never",
+    "build:setup-manager": "powershell -ExecutionPolicy Bypass -File scripts/build-bootstrapper.ps1",
+    "dist:linux": "vite build && electron-builder --linux tar.gz",
+    "cap:sync": "cap sync",
+    "cap:open:android": "cap open android",
+    "cap:build:android": "powershell -ExecutionPolicy Bypass -File scripts/build-android.ps1"
+  },
+  "build": {
+    "appId": "com.anchormail.app",
+    "productName": "AnchorMail",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "main.js",
+      "e2ee.mjs",
+      "preload.cjs",
+      "package.json",
+      "icon.ico",
+      "icon.png"
+    ],
+    "extraResources": [
+      "icon.ico",
+      "icon.png"
+    ],
+    "asar": true,
+    "linux": {
+      "target": [
+        "deb",
+        "tar.gz"
+      ],
+      "category": "Network;Email;",
+      "icon": "icon.png",
+      "maintainer": "AnchorMail <support@anchormail.top>",
+      "extraFiles": [
+        {
+          "from": "setup-linux.sh",
+          "to": "setup-linux.sh"
+        }
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AnchorMail",
+      "include": "installer/process-kill.nsh",
+      "artifactName": "AnchorMail-Setup-${version}.${ext}"
+    },
+    "nsisWeb": {
+      "artifactName": "AnchorMail-Bootstrapper-${version}.${ext}"
+    },
+    "publish": {
+      "provider": "generic",
+      "url": "https://anchormail.top/downloads"
+    }
+  },
+  "dependencies": {
+    "@aparajita/capacitor-secure-storage": "^8.0.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@gsap/react": "^2.1.2",
+    "electron-updater": "^6.8.9",
+    "gsap": "^3.15.0",
+    "lenis": "^1.3.26",
+    "unzipper": "^0.12.5"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/app": "^8.0.1",
+    "@capacitor/browser": "^8.0.1",
+    "@capacitor/cli": "8.4.2",
+    "@capacitor/core": "^8.5.0",
+    "@capacitor/filesystem": "^8.1.2",
+    "@capacitor/keyboard": "^8.0.5",
+    "@capacitor/local-notifications": "^8.2.1",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/push-notifications": "^8.0.1",
+    "@capgo/capacitor-updater": "^8.51.3",
+    "@electron/packager": "^20.0.4",
+    "@noble/curves": "^2.2.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.4",
+    "archiver": "^7.0.1",
+    "clsx": "^2.1.1",
+    "concurrently": "^9.1.2",
+    "electron": "^43.2.0",
+    "electron-builder": "^26.15.3",
+    "lucide-react": "^1.28.0",
+    "oxlint": "^1.75.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-easy-crop": "^6.2.3",
+    "tailwind-merge": "^3.6.0",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.2.0",
+    "wait-on": "^8.0.3"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

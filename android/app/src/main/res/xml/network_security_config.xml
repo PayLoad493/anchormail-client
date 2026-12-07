@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The app only ever talks to https://anchormail.top, so: no plain-HTTP at all,
+  and only the phone's own system certificate authorities are trusted (no
+  user-installed CAs, which is how a man-in-the-middle proxy would get in).
+  Certificate pinning is deliberately NOT used: Cloudflare rotates the site's
+  certificate on its own schedule, and a stale pin would lock every user out of
+  the app until they reinstalled it.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
